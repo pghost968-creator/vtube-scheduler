@@ -73,12 +73,14 @@ body {
   box-shadow: 0 6px 12px rgba(0,0,0,0.2);
 }
 
+/* РОЗОВЫЙ КАЛЕНДАРЬ */
 .calendar {
-  background: white;
+  background: linear-gradient(135deg, #ff6b9d, #ff8eb4);
   border-radius: 1.5rem;
   padding: 2rem;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
   margin-bottom: 2rem;
+  color: white;
 }
 
 .calendar-title {
@@ -86,7 +88,7 @@ body {
   font-weight: bold;
   margin-bottom: 1.5rem;
   text-align: center;
-  color: #2d3748;
+  color: white;
 }
 
 .calendar-grid {
@@ -101,19 +103,19 @@ body {
 
 .day-header {
   font-weight: 700;
-  color: #4a5568;
+  color: white;
   margin-bottom: 1rem;
   font-size: 1.1rem;
   padding: 0.5rem;
-  background: rgba(102, 126, 234, 0.1);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 0.5rem;
 }
 
 .day-content {
   min-height: 120px;
-  border: 2px dashed #cbd5e0;
+  border: 2px dashed rgba(255, 255, 255, 0.5);
   border-radius: 0.75rem;
-  background: #f7fafc;
+  background: rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -121,18 +123,17 @@ body {
 }
 
 .day-content:hover {
-  border-color: #667eea;
-  background: #edf2f7;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .day-placeholder {
-  color: #a0aec0;
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.875rem;
 }
 
 .event-item {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
+  color: black; /* ЧЕРНЫЙ текст вместо белого */
   padding: 0.5rem;
   margin: 0.25rem 0;
   border-radius: 0.5rem;
@@ -140,6 +141,33 @@ body {
   cursor: grab;
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
   transition: all 0.3s ease;
+}
+
+.event-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.event-item:active {
+  cursor: grabbing;
+}
+
+/* Цвета для разных типов событий */
+.event-stream { 
+  background: linear-gradient(135deg, #9146ff, #6441a5);
+  color: black; /* Белый текст для твич-стримов (фиолетовый фон) */
+}
+
+.event-recording { 
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+}
+
+.event-editing { 
+  background: linear-gradient(135deg, #48dbfb, #0abde3);
+}
+
+.event-meeting { 
+  background: linear-gradient(135deg, #feca57, #ff9ff3);
 }
 
 .event-item:hover {
@@ -215,8 +243,70 @@ body {
   text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
-/* Цвета для разных типов событий */
-.event-stream { background: linear-gradient(135deg, #48bb78, #38a169); }
-.event-recording { background: linear-gradient(135deg, #ed8936, #dd6b20); }
-.event-editing { background: linear-gradient(135deg, #9f7aea, #805ad5); }
-.event-meeting { background: linear-gradient(135deg, #f56565, #e53e3e); }
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .calendar-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .day-content {
+    min-height: 80px;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Планшетная версия */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .calendar-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.calendar {
+  background: linear-gradient(135deg, #ff6b9d, #ff8eb4);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  margin-bottom: 2rem;
+  color: black; /* ЧЕРНЫЙ текст вместо белого */
+}
+
+.calendar-title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: black; /* ЧЕРНЫЙ заголовок */
+}
+
+.day-header {
+  font-weight: 700;
+  color: black; /* ЧЕРНЫЕ дни недели */
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.5); /* Менее прозрачный фон */
+  border-radius: 0.5rem;
+}
+
+.day-placeholder {
+  color: rgba(0, 0, 0, 0.6); /* Тёмно-серый вместо белого */
+  font-size: 0.875rem;
+}

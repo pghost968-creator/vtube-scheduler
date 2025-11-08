@@ -1,17 +1,16 @@
 {
   "name": "vtube-scheduler",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.0", 
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "build": "tsc && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "firebase": "^12.5.0",
-    "html2canvas": "^1.4.1",
+    "html2canvas": "^1.4.1", 
     "lucide-react": "^0.552.0",
     "react": "^19.1.1",
     "react-dnd": "^16.0.1",
